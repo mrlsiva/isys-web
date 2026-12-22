@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="64" viewBox="0 0 212 64">
+  <defs><linearGradient id="lg-omniflow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a55eea"/><stop offset="1" stop-color="#7b35c2"/></linearGradient></defs>
+  <rect x="2" y="6" width="52" height="52" rx="13" fill="url(#lg-omniflow)"/>
+  <circle cx="45" cy="15" r="17" fill="#fff" opacity=".12"/>
+  <text x="28" y="41" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" fill="#fff" letter-spacing="-1">OF</text>
+  <text x="66" y="42" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.5"><tspan fill="#151b2c">Omni</tspan><tspan fill="#7b35c2">Flow</tspan></text>
+</svg>

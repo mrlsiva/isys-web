@@ -347,7 +347,13 @@ div#preloader {
 .logo a {
     display: inline-block;
     height: auto;
-    padding: 22px 0;
+    padding: 12px 0;
+}
+.navbar-brand>img {
+    max-height: 70px;
+}
+.footer-logo img {
+    max-height: 90px;
 }
 .main-menu ul.navbar-nav li {
     float: left;
