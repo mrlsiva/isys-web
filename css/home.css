@@ -12,7 +12,7 @@
 .home-v2 .eyebrow-light { color: #fff; background: rgba(255, 255, 255, .16); }
 .home-v2 .section-headline h3 { font-weight: 600; max-width: 640px; }
 .home-v2 .section-headline:not(.white-headline) h3 { color: var(--ink); }
-.home-v2 .section-headline.text-center h3::after {
+.home-v2 .section-headline.text-center:not(.white-headline) h3::after {
     content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; margin: 16px auto 0;
     background: linear-gradient(90deg, var(--brand), #6ea2ff);
 }
@@ -182,3 +182,8 @@
 }
 .home-v2 .tab-menu ul.nav li a .cha-title { font-size: 17px; white-space: nowrap; }
 @media (max-width: 991px) { .home-v2 .tab-menu ul.nav li a .cha-title { font-size: 15px; white-space: normal; } }
+
+/* tablets / small laptops: widen the wash so the copy never sits on the photo */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .home-v2 .intro-area::before { background: linear-gradient(90deg, rgba(245, 248, 251, .97) 0%, rgba(245, 248, 251, .9) 50%, rgba(245, 248, 251, .35) 75%, rgba(245, 248, 251, 0) 92%); }
+}

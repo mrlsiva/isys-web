@@ -71,7 +71,8 @@ function upsert(html, name, block, anchorRe) {
 function withMenus(html) {
   html = upsert(html, 'menu', desktopMenu(), /<li><a href="services\.html">Services<\/a><\/li>/);
   html = upsert(html, 'mmenu', mobileMenu(), /<li><a class="pages" href="services\.html">Services<\/a><\/li>/);
-  html = upsert(html, 'css', '<!-- products:css -->\n    <link rel="stylesheet" href="css/products.css">\n    <!-- /products:css -->', /<link rel="stylesheet" href="css\/responsive\.css">/);
+  // products.css = product cards/pages; site.css = sitewide components + responsive fixes
+  html = upsert(html, 'css', '<!-- products:css -->\n    <link rel="stylesheet" href="css/products.css">\n    <link rel="stylesheet" href="css/site.css">\n    <!-- /products:css -->', /<link rel="stylesheet" href="css\/responsive\.css">/);
   return html;
 }
 
@@ -82,6 +83,7 @@ function shell(title, description, banner, crumbs, body) {
   const head = src.slice(0, src.indexOf('<!-- Start Bottom Header -->'));
   const foot = src.slice(src.indexOf('<!-- Start Footer Area -->'));
   const top = head
+    .replace(/<body[^>]*>/, '<body class="page-product">')
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)} | Isys Technologies</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`);
   const crumbHtml = crumbs.map(([t, href]) => href ? `<li class="home-bread"><a href="${href}">${esc(t)}</a></li>` : `<li>${esc(t)}</li>`).join('\n                                ');
@@ -108,8 +110,8 @@ ${body}
         ${foot}`;
 }
 
-function card(p, delay = 0.3) {
-  return `<div class="col-md-4 col-sm-6 col-xs-12">
+function card(p, delay = 0.3, colExtra = '') {
+  return `<div class="col-md-4 col-sm-6 col-xs-12"${colExtra}>
                         <a class="product-card wow fadeInUp" data-wow-delay="${delay}s" href="${page(p)}" style="--pc1:${p.color[0]};--pc2:${p.color[1]}">
                             <img class="product-card-icon" src="img/products/${p.slug}-icon.svg" alt="${esc(p.name)} logo">
                             <h4>${esc(p.name)}</h4>
@@ -267,6 +269,7 @@ function productsPage() {
                 <div class="row">
                     <div class="col-md-12">
                         <div class="section-headline text-center">
+                            <span class="eyebrow">${String(i + 1).padStart(2, '0')} · ${c.id === 'platform' ? 'Platforms' : c.id === 'ai' ? 'Artificial intelligence' : 'APIs'}</span>
                             <h3>${esc(c.name)}</h3>
                             <p>${esc(c.intro)}</p>
                         </div>
@@ -314,6 +317,21 @@ function homeSection() {
         <!-- /products:home -->`;
 }
 
+// ------------------------------------------------------------------ portfolio product showcase
+function portfolioSection() {
+  const filters = [['all', 'All products'], ...categories.map(c => [c.id, c.name])]
+    .map(([id, name], i) => `<button type="button" class="pf-filter${i ? '' : ' active'}" data-filter="${id}">${esc(name)}</button>`).join('\n                        ');
+  const cards = products.map((p, i) => card(p, [0.2, 0.3, 0.4][i % 3], ` data-cat="${p.category}"`)).join('\n                    ');
+  return `<!-- products:portfolio -->
+                <div class="pf-filters">
+                        ${filters}
+                </div>
+                <div class="row row-eq pf-grid">
+                    ${cards}
+                </div>
+                <!-- /products:portfolio -->`;
+}
+
 // ------------------------------------------------------------------ run
 for (const p of products) {
   write(`img/products/${p.slug}-icon.svg`, iconSvg(p));
@@ -322,6 +340,7 @@ for (const p of products) {
 for (const f of ['index.html', 'about.html', 'services.html', 'project-details.html', 'contact.html']) {
   let html = withMenus(read(f));
   if (f === 'index.html') html = upsert(html, 'home', homeSection(), /<!-- End service area -->/);
+  if (f === 'project-details.html') html = upsert(html, 'portfolio', portfolioSection(), /<!-- portfolio-products-anchor -->/);
   write(f, html);
 }
 write('products.html', productsPage());
