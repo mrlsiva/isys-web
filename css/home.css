@@ -1,0 +1,184 @@
+/* Homepage refresh. Everything is scoped to body.home-v2 (index.html only),
+   so other pages keep the original theme styles. */
+
+.home-v2 { --brand: #3078fb; --brand-dark: #1b4fc4; --navy: #0f2350; --ink: #151b2c; --soft: #f5f8fb; }
+
+/* ---------- shared: section headings ---------- */
+.home-v2 .eyebrow {
+    display: inline-block; margin-bottom: 12px; padding: 6px 14px; border-radius: 30px;
+    font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--brand); background: rgba(48, 120, 251, .1);
+}
+.home-v2 .eyebrow-light { color: #fff; background: rgba(255, 255, 255, .16); }
+.home-v2 .section-headline h3 { font-weight: 600; max-width: 640px; }
+.home-v2 .section-headline:not(.white-headline) h3 { color: var(--ink); }
+.home-v2 .section-headline.text-center h3::after {
+    content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; margin: 16px auto 0;
+    background: linear-gradient(90deg, var(--brand), #6ea2ff);
+}
+.home-v2 .section-headline p { max-width: 680px; margin: 0 auto; font-size: 16px; line-height: 1.7; }
+
+/* ---------- shared: buttons ---------- */
+.home-v2 .hero-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; border-radius: 50px;
+    font-size: 16px; font-weight: 500; line-height: 1; transition: transform .3s ease, box-shadow .3s ease, background .3s ease, color .3s ease;
+}
+.home-v2 .hero-btn i { font-size: 12px; transition: transform .3s ease; }
+.home-v2 .hero-btn:hover, .home-v2 .hero-btn:focus { text-decoration: none; transform: translateY(-3px); }
+.home-v2 .hero-btn:hover i { transform: translateX(4px); }
+.home-v2 .hero-btn-primary { color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-dark)); box-shadow: 0 12px 28px rgba(48, 120, 251, .35); }
+.home-v2 .hero-btn-primary:hover, .home-v2 .hero-btn-primary:focus { color: #fff; box-shadow: 0 16px 34px rgba(48, 120, 251, .45); }
+.home-v2 .hero-btn-ghost { color: var(--ink); background: #fff; border: 1px solid rgba(21, 27, 44, .12); }
+.home-v2 .hero-btn-ghost:hover, .home-v2 .hero-btn-ghost:focus { color: var(--brand); border-color: var(--brand); }
+.home-v2 .hero-btn-light { color: var(--brand-dark); background: #fff; box-shadow: 0 12px 28px rgba(0, 0, 0, .15); }
+.home-v2 .hero-btn-light:hover, .home-v2 .hero-btn-light:focus { color: var(--brand-dark); }
+
+/* ---------- hero ---------- */
+.home-v2 .intro-area { min-height: 820px; background: #eef3fb; }
+.home-v2 .intro-area .bg-wrapper img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center;
+}
+.home-v2 .intro-area::before { /* soft wash so the copy always reads clearly over the photo */
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(245, 248, 251, .96) 0%, rgba(245, 248, 251, .8) 38%, rgba(245, 248, 251, 0) 62%);
+}
+.home-v2 .intro-content { top: 50%; margin-top: 12px; transform: translateY(-50%); }
+.home-v2 .title1 {
+    font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px;
+    padding: 7px 16px; border-radius: 30px; background: rgba(48, 120, 251, .1);
+}
+.home-v2 .layer-1 h2.title2 { font-size: 52px; line-height: 1.18; font-weight: 700; max-width: 640px; margin-bottom: 22px; }
+.home-v2 .hero-lead { font-size: 18px; line-height: 1.7; color: #4a5468; max-width: 540px; margin-bottom: 32px; }
+.home-v2 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+.home-v2 .hero-facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 34px; }
+.home-v2 .hero-facts li { font-size: 14px; color: #5b6578; position: relative; padding-left: 16px; }
+.home-v2 .hero-facts li::before { content: ""; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+.home-v2 .hero-facts strong { color: var(--ink); font-weight: 700; }
+
+/* ---------- feature trio: cards lifted over the hero edge ---------- */
+.home-v2 .welcome-area { overflow: visible; padding-top: 0; padding-bottom: 90px; background: var(--soft); }
+.home-v2 .all-wel-services { position: relative; z-index: 3; margin-top: -70px; display: flex; gap: 30px; }
+.home-v2 .well-services {
+    float: none; width: auto; flex: 1 1 0; background: #fff; border: 0 !important; border-radius: 16px;
+    padding: 42px 32px 36px; box-shadow: 0 20px 50px rgba(15, 35, 80, .09); transition: transform .35s ease, box-shadow .35s ease;
+}
+.home-v2 .well-services:hover { transform: translateY(-8px); box-shadow: 0 28px 60px rgba(15, 35, 80, .14); }
+.home-v2 .big-icon {
+    font-size: 44px; line-height: 92px; width: 92px; height: 92px; margin: 0 0 24px; border-radius: 24px;
+    color: var(--brand); background: linear-gradient(135deg, rgba(48, 120, 251, .12), rgba(48, 120, 251, .04));
+    transition: background .35s ease, color .35s ease;
+}
+.home-v2 .well-services:hover .big-icon { color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-dark)); }
+.home-v2 .wel-content h4 { font-weight: 600; padding-bottom: 12px; }
+.home-v2 .wel-content p { line-height: 1.7; margin: 0; }
+
+/* ---------- services ---------- */
+.home-v2 .single-service {
+    border: 0; border-radius: 16px; padding: 40px 34px; background: #fff;
+    box-shadow: 0 10px 34px rgba(15, 35, 80, .06); transition: transform .35s ease, box-shadow .35s ease;
+}
+.home-v2 .single-service::after { /* swap the theme's navy hover fill for a slim gradient bar */
+    height: 4px !important; top: auto; bottom: 0; opacity: 0; transform: scaleX(0); transform-origin: left;
+    background: linear-gradient(90deg, var(--brand), #6ea2ff); transition: transform .4s ease, opacity .4s ease;
+}
+.home-v2 .single-service:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(15, 35, 80, .12); }
+.home-v2 .single-service:hover::after { opacity: 1; transform: scaleX(1); }
+.home-v2 .single-service:hover .service-content h4, .home-v2 .single-service:hover .service-content p { color: inherit; }
+.home-v2 .service-icon span {
+    font-size: 38px; line-height: 76px; width: 76px; height: 76px; text-align: center; border-radius: 20px; margin-bottom: 26px;
+    background: rgba(48, 120, 251, .09); transition: background .35s ease, color .35s ease;
+}
+.home-v2 .single-service:hover .service-icon span { color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-dark)); }
+.home-v2 .service-content h4 { font-weight: 600; color: var(--ink); }
+.home-v2 .service-content p { line-height: 1.7; margin: 0; }
+
+/* ---------- products section ---------- */
+.home-v2 .home-products { background: #fff; }
+.home-v2 .home-products .ready-btn { border-radius: 50px; padding: 14px 32px; box-shadow: 0 12px 28px rgba(48, 120, 251, .3); }
+
+/* ---------- counters ---------- */
+.home-v2 .counter-area { background: var(--soft); }
+.home-v2 .fun_text {
+    background: #fff; border-radius: 16px; padding: 38px 10px 32px;
+    box-shadow: 0 10px 34px rgba(15, 35, 80, .06); transition: transform .35s ease, background .35s ease, box-shadow .35s ease;
+}
+.home-v2 .fun_text .counter { font-weight: 700; color: var(--ink); transition: color .35s ease; }
+.home-v2 .fun_text h4, .home-v2 .fun_text .counter-icon { transition: color .35s ease; }
+.home-v2 .fun_text:hover { transform: translateY(-6px); background: linear-gradient(135deg, var(--brand), var(--brand-dark)); box-shadow: 0 22px 44px rgba(48, 120, 251, .3); }
+.home-v2 .fun_text:hover .counter, .home-v2 .fun_text:hover h4, .home-v2 .fun_text:hover .counter-icon { color: #fff; }
+
+/* ---------- "successful goal" project cards ---------- */
+.home-v2 .single-awesome-project {
+    background: #fff; border-radius: 16px; overflow: hidden; margin-bottom: 30px;
+    box-shadow: 0 10px 34px rgba(15, 35, 80, .07); transition: transform .35s ease, box-shadow .35s ease;
+}
+.home-v2 .single-awesome-project:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(15, 35, 80, .13); }
+.home-v2 .project-dec { padding: 24px 26px 28px; }
+.home-v2 .project-dec h4 { font-weight: 600; font-size: 22px; color: var(--ink); }
+.home-v2 .project-dec p { line-height: 1.7; margin: 0; }
+
+/* ---------- closing call to action ---------- */
+.home-v2 .home-cta { padding: 20px 0 100px; }
+.home-v2 .home-cta-box {
+    position: relative; overflow: hidden; border-radius: 24px; padding: 56px 60px; color: #fff;
+    background: radial-gradient(circle at 85% 20%, rgba(110, 162, 255, .55), transparent 45%), linear-gradient(135deg, var(--brand) 0%, var(--navy) 100%);
+    box-shadow: 0 30px 60px rgba(15, 35, 80, .25);
+}
+.home-v2 .home-cta-box::after { /* decorative ring */
+    content: ""; position: absolute; right: -80px; bottom: -120px; width: 320px; height: 320px; border-radius: 50%;
+    border: 40px solid rgba(255, 255, 255, .06); pointer-events: none;
+}
+.home-v2 .home-cta-box h3 { color: #fff; font-size: 34px; font-weight: 700; line-height: 1.25; margin: 0 0 12px; }
+.home-v2 .home-cta-box p { color: rgba(255, 255, 255, .85); font-size: 17px; line-height: 1.7; margin: 0; max-width: 560px; }
+.home-v2 .home-cta-actions { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 18px; min-height: 150px; position: relative; z-index: 1; }
+.home-v2 .home-cta-phone { color: #fff; font-size: 16px; font-weight: 500; }
+.home-v2 .home-cta-phone:hover, .home-v2 .home-cta-phone:focus { color: #fff; text-decoration: none; opacity: .85; }
+.home-v2 .home-cta-phone i { margin-right: 6px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1199px) {
+    .home-v2 .layer-1 h2.title2 { font-size: 44px; max-width: 560px; }
+}
+@media (max-width: 991px) {
+    .home-v2 .intro-area { min-height: 780px; }
+    .home-v2 .intro-area::before { background: linear-gradient(90deg, rgba(245, 248, 251, .97) 0%, rgba(245, 248, 251, .85) 55%, rgba(245, 248, 251, .2) 100%); }
+    .home-v2 .layer-1 h2.title2 { font-size: 38px; }
+    .home-v2 .all-wel-services { gap: 20px; }
+    .home-v2 .well-services { padding: 34px 22px 30px; }
+    .home-v2 .home-cta-actions { align-items: flex-start; min-height: 0; margin-top: 28px; }
+}
+@media (max-width: 767px) {
+    .home-v2 .intro-area { min-height: 0; }
+    .home-v2 .intro-area::before { background: rgba(245, 248, 251, .86); }
+    .home-v2 .intro-area .bg-wrapper { height: 0; min-height: 0; } /* theme forces 400px on phones */
+    .home-v2 .intro-area .bg-wrapper img { min-height: 0; opacity: 1; }
+    .home-v2 .intro-content { position: relative; top: auto; transform: none; margin-top: 0; padding: 150px 0 110px; }
+    .home-v2 .layer-1 h2.title2 { font-size: 30px; }
+    .home-v2 .hero-lead { font-size: 16px; }
+    .home-v2 .hero-btn { padding: 13px 24px; font-size: 15px; }
+    .home-v2 .all-wel-services { flex-direction: column; margin-top: -60px; }
+    .home-v2 .home-cta-box { padding: 40px 28px; }
+    .home-v2 .home-cta-box h3 { font-size: 26px; }
+}
+
+/* ---------- tab section: segmented pill control + rounded image ---------- */
+.home-v2 .tab-menu ul.nav {
+    display: flex; gap: 6px; padding: 6px; border-radius: 60px; background: var(--soft);
+    max-width: 900px; margin: 0 auto 50px;
+}
+.home-v2 .tab-menu ul.nav li { float: none; width: auto; flex: 1 1 0; }
+.home-v2 .tab-menu ul.nav li a {
+    margin: 0; border: 0; border-radius: 50px; padding: 14px 10px; font-weight: 500; background: transparent;
+    transition: background .3s ease, color .3s ease, box-shadow .3s ease;
+}
+.home-v2 .tab-menu ul.nav li a:hover { color: var(--brand); background: rgba(48, 120, 251, .08); }
+.home-v2 .tab-menu ul.nav li.active a, .home-v2 .tab-menu ul.nav li.active a:hover {
+    color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-dark)); box-shadow: 0 10px 24px rgba(48, 120, 251, .3);
+}
+.home-v2 .tab-area img { border-radius: 16px; box-shadow: 0 20px 44px rgba(15, 35, 80, .12); }
+@media (max-width: 767px) {
+    .home-v2 .tab-menu ul.nav { flex-wrap: wrap; border-radius: 20px; }
+    .home-v2 .tab-menu ul.nav li { flex: 1 1 45%; }
+}
+.home-v2 .tab-menu ul.nav li a .cha-title { font-size: 17px; white-space: nowrap; }
+@media (max-width: 991px) { .home-v2 .tab-menu ul.nav li a .cha-title { font-size: 15px; white-space: normal; } }

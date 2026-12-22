@@ -5,10 +5,17 @@
 preloader
 ---------------------------- */	
 	
+	// Keep the loader up for at least one full cycle of img/logo/preloader.gif
+	// (8 frames = 1280 ms), even when the page loads faster than that.
+	var PRELOADER_CYCLE_MS = 1280;
 	$(window).on('load',function(){
-		var pre_loader = $('#preloader')
-	pre_loader.fadeOut('slow',function(){$(this).remove();});
-	});	
+		var pre_loader = $('#preloader');
+		var elapsed = window.performance && performance.now ? performance.now() : 0;
+		var wait = Math.max(0, PRELOADER_CYCLE_MS - elapsed);
+		setTimeout(function(){
+			pre_loader.fadeOut('slow',function(){$(this).remove();});
+		}, wait);
+	});
     
 /*---------------------
   venobox

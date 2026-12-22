@@ -294,6 +294,7 @@ function homeSection() {
                 <div class="row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <div class="section-headline text-center">
+                            <span class="eyebrow">Ready-made solutions</span>
                             <h3>Our products</h3>
                             <p>Ready-to-use APIs and platforms for KYC verification, financial intelligence, conversational AI, ERP and CRM.</p>
                         </div>
